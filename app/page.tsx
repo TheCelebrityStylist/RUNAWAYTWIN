@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { getDrops, euro } from "@/lib/drops";
+import { getDrops, euro, getEvents, getCelebHubs, getPieceTypes } from "@/lib/drops";
 
 export const revalidate = 1800;
 
@@ -74,7 +74,13 @@ function CTA({ href, children, variant = "dark" }: { href: string; children: Rea
 }
 
 export default async function HomePage() {
-  const drops = (await getDrops(12)).slice(0, 4);
+  const [allDrops, events, hubs, pieces] = await Promise.all([
+    getDrops(24),
+    getEvents().catch(() => []),
+    getCelebHubs().catch(() => []),
+    getPieceTypes().catch(() => []),
+  ]);
+  const drops = allDrops.slice(0, 8);
   return (
     <main>
       <script
@@ -110,6 +116,7 @@ export default async function HomePage() {
               offers: [
                 { "@type": "Offer", name: "Free", price: "0", priceCurrency: "EUR" },
                 { "@type": "Offer", name: "RunwayTwin Pro", price: "9.99", priceCurrency: "EUR", description: "Per month, including VAT. First 7 days free." },
+                { "@type": "Offer", name: "RunwayTwin Pro yearly", price: "79", priceCurrency: "EUR", description: "Per year, including VAT. First 7 days free." },
               ],
             },
             {
@@ -233,6 +240,45 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {/* ============================== BROWSE ============================== */}
+      {(pieces.length > 0 || events.length > 0 || hubs.length > 0) && (
+        <section aria-labelledby="browse-title" className="mx-auto max-w-6xl px-5 pt-14">
+          <h2 id="browse-title" className="font-serif text-3xl tracking-tight">Browse every look</h2>
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {pieces.length > 0 && (
+              <nav aria-label="Shop by piece">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500"><Link href="/pieces" className="hover:underline">Shop by piece</Link></p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {pieces.map((p) => (
+                    <li key={p.slug}><Link href={`/pieces/${p.slug}`} className="inline-block rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-[13px] hover:bg-neutral-50">{p.label}</Link></li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {events.length > 0 && (
+              <nav aria-label="Events">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">Red carpets &amp; events</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {events.slice(0, 10).map((e) => (
+                    <li key={e.slug}><Link href={`/events/${e.slug}`} className="inline-block rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-[13px] hover:bg-neutral-50">{e.name} {e.year}</Link></li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {hubs.length > 0 && (
+              <nav aria-label="Celebrities">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500"><Link href="/style" className="hover:underline">Celebrity style A–Z</Link></p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {hubs.slice(0, 12).map((h) => (
+                    <li key={h.slug}><Link href={`/style/${h.slug}`} className="inline-block rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-[13px] hover:bg-neutral-50">{h.name}&apos;s style</Link></li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
         </section>
       )}
 
