@@ -139,12 +139,13 @@ export default async function HomePage() {
           Shop the look · <Link href="/ai-stylist" className="hover:underline">AI personal stylist</Link>
         </p>
         <h1 id="hero-title" className="max-w-3xl font-serif text-[44px] leading-[1.02] tracking-tight md:text-[68px]">
-          See it on them.{" "}
-          <span className="italic text-[hsl(27_65%_42%)]">Wear it tomorrow.</span>
+          The whole look.{" "}
+          <span className="italic text-[hsl(27_65%_42%)]">At your price.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-[16px] leading-7 text-neutral-700">
-          Drop in a photo of any outfit — or just type a name. RunwayTwin spots every piece and shows you where to buy it: the
-          high-street version, the mid-range one, or the luxury original.
+          Image search finds one item, at whatever it costs. RunwayTwin breaks down the whole outfit, prices every piece three ways
+          and tells you how much of the look your budget buys. It counts what you already own as €0, and keeps searching in your size
+          until the piece you want turns up.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <CTA href="/shop-the-look">Shop a look from a photo</CTA>
@@ -164,15 +165,46 @@ export default async function HomePage() {
             />
           </div>
           <div className="absolute -bottom-5 -left-6 w-64 rounded-2xl border border-neutral-200 bg-white p-4 shadow-xl">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[hsl(27_65%_42%)]">Example result</p>
-            <p className="mt-1 text-sm font-semibold">Grey belted cotton trench coat</p>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[hsl(27_65%_42%)]">Twin Score</p>
+            <p className="mt-1 font-serif text-2xl leading-tight">84% of the look for €212</p>
+            <p className="mt-1 text-[12px] text-neutral-600">The originals: ~€3,900. You already own the boots.</p>
             <div className="mt-3 grid grid-cols-3 gap-1.5 text-center text-[11px]">
               <span className="rounded-lg bg-[#F3EFE7] py-1.5">High street</span>
-              <span className="rounded-lg bg-[#F3EFE7] py-1.5">Mid-range</span>
-              <span className="rounded-lg bg-black py-1.5 text-white">Luxury</span>
+              <span className="rounded-lg bg-black py-1.5 text-white">Mid-range</span>
+              <span className="rounded-lg bg-[#F3EFE7] py-1.5">Original</span>
             </div>
+            <p className="mt-2 text-[10px] text-neutral-500">Illustration</p>
           </div>
         </div>
+      </section>
+
+      {/* ======================== WHY NOT IMAGE SEARCH ======================== */}
+      <section aria-labelledby="why-title" className="mx-auto max-w-6xl px-5 pb-14">
+        <h2 id="why-title" className="font-serif text-3xl tracking-tight">Why not just use Google Lens?</h2>
+        <p className="mt-3 max-w-2xl text-[15px] leading-7 text-neutral-700">
+          Use it. Lens is excellent at one thing: finding a single item that looks like the one in your photo. RunwayTwin starts where it stops.
+        </p>
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-neutral-200 bg-white">
+          <table className="w-full min-w-[560px] text-left text-[14px]">
+            <thead className="bg-[#FAF9F6] text-[12px] uppercase tracking-[0.12em] text-neutral-500">
+              <tr><th className="px-4 py-3 font-semibold"> </th><th className="px-4 py-3 font-semibold">Image search</th><th className="px-4 py-3 font-semibold text-black">RunwayTwin</th></tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-200">
+              {[
+                ["What it finds", "One item at a time", "Every piece of the outfit, as one look"],
+                ["Price", "Whatever the matches cost", "Each piece at high-street, mid-range and original prices"],
+                ["Your budget", "Not part of the search", "Twin Score: how much of the look your budget buys"],
+                ["Your wardrobe", "Not part of the search", "Pieces you already own count as €0"],
+                ["Not in stock?", "Search again later", "A Hunt keeps checking EU shops in your size and emails you"],
+                ["Designer credits", "Only if a matching product page exists", "From fashion press, with sources linked"],
+                ["Shops", "Worldwide, often US-only", "Shops that deliver to the EU"],
+              ].map(([k, a, b]) => (
+                <tr key={k}><th scope="row" className="px-4 py-3 font-medium text-neutral-800">{k}</th><td className="px-4 py-3 text-neutral-600">{a}</td><td className="px-4 py-3 font-medium">{b}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm"><Link href="/vs/google-lens" className="underline underline-offset-4">The full comparison, including where Lens is better →</Link></p>
       </section>
 
       {/* ============================ STYLE TWIN ============================ */}
@@ -198,7 +230,7 @@ export default async function HomePage() {
             {[
               ["Drop the photo", "A red carpet, a street-style shot, a screenshot from Instagram. Full-body shots work best."],
               ["Every piece, spotted", "Colour, fabric and cut for each item. The brand too, when a logo or signature design is visible."],
-              ["Shop it three ways", "High street, mid-range or the luxury original. See the whole look's price at each level."],
+              ["Your budget decides", "Every piece at three prices. Set your budget and see how much of the look it buys, minus what you already own."],
             ].map(([t, d], i) => (
               <li key={t} className="rounded-2xl border border-neutral-200 bg-[#FAF9F6] p-6">
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-black text-xs font-bold text-white">
