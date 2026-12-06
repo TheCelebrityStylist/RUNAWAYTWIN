@@ -57,15 +57,17 @@ export const TOOL_ARTICLES: Article[] = [
   {
     slug: "clothing-size-conversion-eu-uk-us",
     title: "EU, UK, US and Italian clothing sizes: the conversion chart that matches the shops",
-    seoTitle: "Women's Size Conversion Chart: EU, UK, US, IT (+ Shoes)",
+    seoTitle: "UK to US & EU Sizes for Women: Clothing + Shoe Chart",
     description:
-      "UK 8 is EU 36, US 4 and IT 40. A clean women's size conversion chart for clothing and shoes, checked against ASOS and Primark's own size guides, plus why your size changes between brands.",
+      "UK 8 = EU 36 = US 4 = IT 40. EU 38 is a UK 10; Italian 38 is a UK 6. Women's size chart for clothes and shoes, checked against ASOS and Primark, with a one-tap converter.",
     kicker: "Reference",
     dek: "Shopping a look across Zalando, ASOS, Farfetch and a brand's own store means four size systems in one basket. Here is the chart, and the three reasons it won't always hold.",
     published: "2026-11-07",
+    updated: "2026-12-06",
     readMins: 4,
     tags: ["Size guide", "Size conversion", "Reference"],
     body: [
+      { t: "callout", title: "Quick converter", text: "Pick your size and system and see every equivalent at once: runwaytwin.com/size-converter" },
       { t: "h2", text: "Women's clothing" },
       { t: "table", head: ["UK", "EU (NL, DE, BE)", "US", "IT", "Letter (typical)"], rows: [
         ["4", "32", "0", "36", "XXS"],
@@ -100,6 +102,9 @@ export const TOOL_ARTICLES: Article[] = [
     faq: [
       { q: "What is UK 8 in EU size?", a: "UK 8 is usually EU 36, US 4 and IT 40 in women's clothing." },
       { q: "What is EU 38 in UK size?", a: "EU 38 is usually UK 10, US 6 and IT 42." },
+      { q: "What is Italian size 38 in UK?", a: "Italian 38 is usually a UK 6, EU 34 and US 2. Italian sizing runs four numbers above EU sizing." },
+      { q: "What is US XXL in UK size?", a: "In women's clothing, US XXL is usually around UK 20 (US 16). Letter sizes vary most between brands, so check the brand's own chart." },
+      { q: "Is French size the same as EU size?", a: "Not quite. French sizes usually run one step (two numbers) above EU sizes: EU 36 is often labelled FR 38." },
       { q: "What is EU 38 in UK shoe size?", a: "In women's shoes, EU 38 is usually UK 5 and US 7, though brands vary." },
     ],
     sources: [
