@@ -1,0 +1,27 @@
+# Drives RunwayTwin's Drop Radar (new celebrity looks, breakdowns, product links).
+# Base44's own scheduler needs paid credits; this free GitHub timer calls the same code instead.
+# The 'tick' action is public but throttled server-side (one step per 10 minutes, with a lock),
+# so no secret is needed here.
+name: Drop Radar tick
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: drop-radar
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Tick
+        run: |
+          curl -sS --max-time 420 -X POST \
+            -H 'content-type: application/json' \
+            -d '{"action":"tick"}' \
+            https://app.runwaytwin.com/api/apps/69b1ecd54f5ff3779a3069a6/functions/dropRadar
+          echo
