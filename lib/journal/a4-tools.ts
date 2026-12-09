@@ -57,9 +57,9 @@ export const TOOL_ARTICLES: Article[] = [
   {
     slug: "clothing-size-conversion-eu-uk-us",
     title: "EU, UK, US and Italian clothing sizes: the conversion chart that matches the shops",
-    seoTitle: "UK to US & EU Sizes for Women: Clothing + Shoe Chart",
+    seoTitle: "Women's Size Conversion Chart: EU, UK, US, IT (+ Shoes)",
     description:
-      "UK 8 = EU 36 = US 4 = IT 40. EU 38 is a UK 10; Italian 38 is a UK 6. Women's size chart for clothes and shoes, checked against ASOS and Primark, with a one-tap converter.",
+      "UK 8 is EU 36, US 4 and IT 40. A clean women's size conversion chart for clothing and shoes, checked against ASOS and Primark's own size guides, plus why your size changes between brands.",
     kicker: "Reference",
     dek: "Shopping a look across Zalando, ASOS, Farfetch and a brand's own store means four size systems in one basket. Here is the chart, and the three reasons it won't always hold.",
     published: "2026-11-07",
@@ -67,7 +67,6 @@ export const TOOL_ARTICLES: Article[] = [
     readMins: 4,
     tags: ["Size guide", "Size conversion", "Reference"],
     body: [
-      { t: "callout", title: "Quick converter", text: "Pick your size and system and see every equivalent at once: runwaytwin.com/size-converter" },
       { t: "h2", text: "Women's clothing" },
       { t: "table", head: ["UK", "EU (NL, DE, BE)", "US", "IT", "Letter (typical)"], rows: [
         ["4", "32", "0", "36", "XXS"],

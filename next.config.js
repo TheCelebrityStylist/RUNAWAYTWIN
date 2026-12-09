@@ -36,6 +36,8 @@ const nextConfig = {
       { source: "/products", destination: to("/OutfitBreakdown"), permanent: false },
       { source: "/settings", destination: to("/Profile"), permanent: false },
       { source: "/careers", destination: "/about", permanent: true },
+      // Merged into the size article so one URL owns the size searches (Dec 2026).
+      { source: "/size-converter", destination: "/blog/clothing-size-conversion-eu-uk-us#converter", permanent: true },
       { source: "/blog/jlaw-off-duty", destination: "/blog/jennifer-lawrence-off-duty", permanent: true },
       { source: "/blog/category/:slug*", destination: "/blog", permanent: true },
       { source: "/blog/page/:n*", destination: "/blog", permanent: true },

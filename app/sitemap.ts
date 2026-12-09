@@ -42,7 +42,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...ARTICLES.map((a) => ({ url: `${BASE}/blog/${a.slug}`, lastModified: new Date(a.updated || a.published), changeFrequency: "monthly" as const, priority: 0.85 })),
     ...POSTS.map((slug) => ({ url: `${BASE}/blog/${slug}`, lastModified: STATIC, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${BASE}/about`, lastModified: STATIC, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${BASE}/size-converter`, lastModified: new Date("2026-12-06"), changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE}/vs/google-lens`, lastModified: STATIC, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/contact`, lastModified: STATIC, changeFrequency: "yearly", priority: 0.2 },
     { url: `${BASE}/affiliate-disclosure`, lastModified: STATIC, changeFrequency: "yearly", priority: 0.2 },

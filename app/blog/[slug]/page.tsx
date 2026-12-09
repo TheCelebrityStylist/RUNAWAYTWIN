@@ -3,6 +3,8 @@ import { fitTitle, clip } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARTICLES, getArticle, type Block } from "@/lib/journal";
+import SizeConverter from "@/components/SizeConverter";
+import { CLOTHING, SHOES } from "@/lib/sizes";
 
 const BASE = "https://runwaytwin.com";
 export const dynamicParams = false;
@@ -127,6 +129,12 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         <p className="mt-5 text-[19px] leading-8 text-neutral-700">{a.dek}</p>
         <p className="mt-5 text-[13px] text-neutral-500">RunwayTwin Journal · {date(a.published)} · {a.readMins} min read</p>
         <div className="mt-6 border-t border-neutral-200" />
+        {a.slug === "clothing-size-conversion-eu-uk-us" && (
+          <div className="mt-8" id="converter">
+            <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.15em] text-neutral-500">Size converter</p>
+            <SizeConverter tables={[CLOTHING, SHOES]} />
+          </div>
+        )}
         {a.body.map((b, i) => <Render key={i} b={b} />)}
 
         {a.cta && (
