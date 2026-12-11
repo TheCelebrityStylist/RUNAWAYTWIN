@@ -4,9 +4,8 @@
 # so no secret is needed here.
 name: Drop Radar tick
 
+# Paused 2026-12-11: discover found nothing new while spending Gemini credit. Manual runs only.
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 concurrency:
