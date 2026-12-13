@@ -119,6 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <ul className="mt-2 space-y-2">
                   <li><Link className="hover:underline" href="/find-clothes-from-picture">Find clothes from a picture</Link></li>
                   <li><Link className="hover:underline" href="/ai-outfit-finder">AI outfit finder</Link></li>
+                  <li><Link className="hover:underline" href="/outfit-generator">Outfit generator</Link></li>
                   <li><Link className="hover:underline" href="/celebrity-outfit-finder">Celebrity outfit finder</Link></li>
                   <li><Link className="hover:underline" href="/find-dress-from-photo">Find a dress from a photo</Link></li>
                   <li><Link className="hover:underline" href="/identify-clothing-brand-from-photo">Identify a clothing brand</Link></li>

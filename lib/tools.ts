@@ -185,6 +185,50 @@ export const TOOLS: ToolPage[] = [
     cta: "Try the outfit finder",
   },
   {
+    slug: "outfit-generator",
+    title: "Outfit Generator — Free AI Outfit Ideas for Any Occasion",
+    description:
+      "Pick an occasion, season, mood and budget, add a celebrity whose style you like, and get complete outfit ideas you can shop. Or build outfits from your own closet. Try it free.",
+    eyebrow: "Outfit generator",
+    h1: "Outfit generator: what to wear, worked out for you",
+    lede:
+      "Five choices, one tap. Tell RunwayTwin where you're going, the season, the mood and what you want to spend. Add a celebrity if you like their style. You get complete outfits, every piece named, with links to buy it at your budget.",
+    steps: [
+      ["Set the brief", "Occasion (date night, office, brunch, airport, party and more), season, mood and budget. Leave any of them open for a wilder result."],
+      ["Pick a style reference", "Optional: choose a celebrity, from Hailey Bieber to Zendaya, and the outfits lean on how they actually dress."],
+      ["Shop or save", "Every piece comes with a colour palette and styling notes. Save the outfit, or shop each piece at high-street, mid-range or luxury prices."],
+    ],
+    sections: [
+      {
+        h2: "Not a random outfit generator",
+        body: [
+          "Random generators throw a top, a bottom and shoes together and hope. That is fine for a laugh, less so on a Friday at 7pm. This one builds each outfit to a brief: proportion, colour and fabric chosen to work together, and a short note on why.",
+          "Want surprise anyway? Leave everything on \"any\" and generate again until something clicks.",
+        ],
+      },
+      {
+        h2: "Outfits from clothes you already own",
+        body: [
+          "With a free account you can snap your closet once. RunwayTwin tags every piece, then builds outfits only from what you own, for the real weather where you are and wherever you're going. If one piece is missing, it tells you which one, instead of telling you to buy a whole new look.",
+        ],
+      },
+      {
+        h2: "Budget is part of the brief",
+        body: [
+          "Choose budget-friendly, mid-range, luxury or a mix. The pieces are picked to fit, and the shop links point to retailers in that price band. Luxury taste on a high-street budget is the whole point.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Is the outfit generator free?", a: "Yes. Your first look works without an account. A free account gives you 3 looks a month, plus outfits from your own closet. Pro (€9.99 a month, 7 days free) makes it unlimited." },
+      { q: "Does it work for men?", a: "The occasions, moods and budgets work for anyone, but the celebrity references in the generator are currently all women. For menswear, ask the AI stylist in plain words, e.g. \"office outfit in winter, dressed like Harry Styles\"." },
+      { q: "Can it use my own clothes?", a: "Yes. Add your closet once with a free account, and RunwayTwin builds outfits from it for the weather and the occasion." },
+      { q: "Do I have to install an app?", a: "No. It runs in your phone's browser. Add it to your home screen for one-tap access." },
+    ],
+    cta: "Generate my outfit",
+    ctaHref: "https://app.runwaytwin.com/OutfitGenerator",
+  },
+  {
     slug: "identify-clothing-brand-from-photo",
     title: "Identify a Clothing Brand From a Photo — and Find It Cheaper",
     description:
