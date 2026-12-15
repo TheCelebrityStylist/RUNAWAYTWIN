@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Script from "next/script";
 
 const KEY = "rt_affiliate_consent"; // "yes" | "no"
 
@@ -33,9 +32,7 @@ export default function AffiliateConsent() {
 
   return (
     <>
-      {choice === "yes" && (
-        <Script src="https://s.skimresources.com/js/313588X1802335.skimlinks.js" strategy="afterInteractive" />
-      )}
+      {/* Skimlinks script removed 16 Dec 2026: account 313588X1802335 deactivated. */}
       {ready && choice === null && (
         <div role="dialog" aria-live="polite" aria-label="Cookie choice"
           className="fixed inset-x-0 bottom-0 z-50 px-4 pb-4">

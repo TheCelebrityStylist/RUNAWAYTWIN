@@ -5,7 +5,8 @@ import { NextResponse } from "next/server";
  * Skimlinks only sets its cookie when the visitor actually clicks through (same as Awin's own redirect).
  * eBay Partner Network and existing affiliate links pass through untouched.
  */
-const SKIM = process.env.SKIMLINKS_ID || "313588X1802335";
+// Skimlinks account 313588X1802335 was deactivated (found 16 Dec 2026). Set SKIMLINKS_ID again once a working account exists.
+const SKIM = process.env.SKIMLINKS_ID || "";
 const TRACKED = /[?&]campid=|rover\.ebay\.|[?&]mkcid=|awin1\.com|skimresources\.com/i;
 
 export async function GET(req: Request) {
