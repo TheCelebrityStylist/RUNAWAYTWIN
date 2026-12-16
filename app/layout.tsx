@@ -122,6 +122,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><Link className="hover:underline" href="/outfit-generator">Outfit generator</Link></li>
                   <li><Link className="hover:underline" href="/style-quiz">Style quiz</Link></li>
                   <li><Link className="hover:underline" href="/style-types">Style types</Link></li>
+                  <li><Link className="hover:underline" href="/dupes">Designer dupes</Link></li>
                   <li><Link className="hover:underline" href="/celebrity-outfit-finder">Celebrity outfit finder</Link></li>
                   <li><Link className="hover:underline" href="/find-dress-from-photo">Find a dress from a photo</Link></li>
                   <li><Link className="hover:underline" href="/identify-clothing-brand-from-photo">Identify a clothing brand</Link></li>
