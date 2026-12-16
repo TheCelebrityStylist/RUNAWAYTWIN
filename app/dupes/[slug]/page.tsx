@@ -36,7 +36,7 @@ export default function Page({ params }: { params: { slug: string } }) {
   const rid = `dupe_${d.slug.replace(/-dupe$/, "").replace(/-/g, "_")}`.slice(0, 50);
   const st = STYLE_TYPES.find((s) => s.slug === d.styleType);
   const faq = [
-    { q: `Is buying a ${d.original} dupe legal?`, a: "A look-alike that copies a shape, colour or material under its own brand is generally legal to buy in the EU. A counterfeit that copies the brand's name, logo or trademarked design is not. Our guide to dupes and counterfeits explains the difference." },
+    { q: `Is buying a ${d.original} dupe legal?`, a: "A piece with a similar feel but its own design and its own brand is generally fine to buy. A counterfeit carrying the brand's name or logo is illegal, and a near-identical copy of a protected design can also infringe the designer's rights. Our guide to dupes and counterfeits under EU law explains where the line sits." },
     { q: `Where can I buy the real ${d.original} for less?`, a: "Pre-loved. Resale platforms such as Vestiaire Collective authenticate designer items, and prices are often well below retail, especially for pieces that have been out a few seasons." },
   ];
   const jsonLd = [
