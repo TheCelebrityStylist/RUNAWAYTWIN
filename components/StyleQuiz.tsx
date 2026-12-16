@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ARCHETYPES, QUESTIONS, scoreQuiz } from "@/lib/styleQuiz";
+import { styleTypeFor } from "@/lib/styleTypes";
 
 const APP = "https://app.runwaytwin.com";
 const shop = (q: string) =>
@@ -10,6 +11,7 @@ const shop = (q: string) =>
 
 export default function StyleQuiz() {
   const [answers, setAnswers] = useState<number[]>([]);
+  const [copied, setCopied] = useState(false);
   const step = answers.length;
   const done = step >= QUESTIONS.length;
 
@@ -49,7 +51,10 @@ export default function StyleQuiz() {
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href={`${APP}/OutfitGenerator`} className="inline-flex rounded-full bg-black px-5 py-3 text-sm font-semibold text-white hover:opacity-90">
+          <Link href={`/style-types/${styleTypeFor(top).slug}`} className="inline-flex rounded-full bg-black px-5 py-3 text-sm font-semibold text-white hover:opacity-90">
+            Your full {a.name.toLowerCase()} guide
+          </Link>
+          <a href={`${APP}/OutfitGenerator`} className="inline-flex rounded-full border border-neutral-300 px-5 py-3 text-sm font-semibold hover:bg-neutral-50">
             Build an outfit in this style
           </a>
           <a href={`${APP}/StyleTwin`} className="inline-flex rounded-full border border-neutral-300 px-5 py-3 text-sm font-semibold hover:bg-neutral-50">
@@ -57,7 +62,21 @@ export default function StyleQuiz() {
           </a>
         </div>
         <div className="mt-5 flex flex-wrap gap-4 text-sm">
-          <button type="button" onClick={() => setAnswers([])} className="underline underline-offset-4">Take it again</button>
+          <button
+            type="button"
+            className="underline underline-offset-4"
+            onClick={async () => {
+              const text = `My style is ${a.name}. What's yours?`;
+              try {
+                if (navigator.share) { await navigator.share({ title: text, text, url: "https://runwaytwin.com/style-quiz" }); return; }
+                await navigator.clipboard.writeText(`${text} https://runwaytwin.com/style-quiz`);
+                setCopied(true);
+              } catch { /* share sheet closed */ }
+            }}
+          >
+            {copied ? "Link copied" : "Share your result"}
+          </button>
+          <button type="button" onClick={() => { setAnswers([]); setCopied(false); }} className="underline underline-offset-4">Take it again</button>
           <Link href="/blog/celebrity-style-archetypes-guide" className="underline underline-offset-4">All 8 style types explained</Link>
         </div>
       </div>

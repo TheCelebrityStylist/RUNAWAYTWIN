@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import StyleQuiz from "@/components/StyleQuiz";
 import { ARCHETYPES } from "@/lib/styleQuiz";
+import { styleTypeFor } from "@/lib/styleTypes";
 
 const BASE = "https://runwaytwin.com";
 const URL_ = `${BASE}/style-quiz`;
@@ -61,7 +62,7 @@ export default function Page() {
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {Object.values(ARCHETYPES).map((a) => (
             <li key={a.key} className="rounded-2xl border border-neutral-200 bg-white p-5">
-              <p className="font-semibold">{a.name}</p>
+              <Link href={`/style-types/${styleTypeFor(a.key).slug}`} className="font-semibold underline underline-offset-4">{a.name}</Link>
               <p className="mt-1 text-sm leading-6 text-neutral-700">{a.formula}</p>
               <p className="mt-2 text-xs text-neutral-500">{a.icons.map((i) => i.name).join(" · ")}</p>
             </li>
