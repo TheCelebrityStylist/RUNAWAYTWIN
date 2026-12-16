@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { STYLE_TYPES, getStyleType } from "@/lib/styleTypes";
 import { ARCHETYPES } from "@/lib/styleQuiz";
+import { DUPES } from "@/lib/dupes";
 
 const BASE = "https://runwaytwin.com";
 const APP = "https://app.runwaytwin.com";
@@ -23,7 +24,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: { absolute: s.title },
     description: s.description,
     alternates: { canonical: url },
-    openGraph: { title: s.title, description: s.description, url, type: "article", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
+    openGraph: { title: s.title, description: s.description, url, type: "article" },
     twitter: { card: "summary_large_image", title: s.title, description: s.description },
   };
 }
@@ -90,6 +91,22 @@ export default function Page({ params }: { params: { slug: string } }) {
             </div>
           ))}
         </dl>
+
+        {DUPES.some((d) => d.styleType === s.slug) && (
+          <>
+            <h2 className="mt-12 font-serif text-2xl tracking-tight md:text-3xl">The designer pieces, for less</h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {DUPES.filter((d) => d.styleType === s.slug).map((d) => (
+                <li key={d.slug}>
+                  <Link href={`/dupes/${d.slug}`} className="block rounded-2xl border border-neutral-200 bg-white p-4 hover:border-black">
+                    <span className="block font-semibold">{d.original} dupe</span>
+                    <span className="mt-1 block text-sm text-neutral-600">Look-alikes new, or the real one pre-loved</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <h2 className="mt-12 font-serif text-2xl tracking-tight md:text-3xl">Who dresses this way</h2>
         <ul className="mt-4 flex flex-wrap gap-2">

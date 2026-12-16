@@ -2,6 +2,9 @@ import { TOOLS } from "@/lib/tools";
 import { CELEBS } from "@/lib/celebs";
 import { getDrops, getCelebHubs, getPieceTypes, getEvents, HUB_MIN_LOOKS, euro } from "@/lib/drops";
 import { ARTICLES } from "@/lib/journal";
+import { STYLE_TYPES } from "@/lib/styleTypes";
+import { DUPES } from "@/lib/dupes";
+import { ARCHETYPES } from "@/lib/styleQuiz";
 
 export const revalidate = 3600;
 const BASE = "https://runwaytwin.com";
@@ -34,6 +37,14 @@ Key facts:
 - [Celebrity looks this week](${BASE}/looks): newest Drop Radar breakdowns.
 - [Shop by piece](${BASE}/pieces): celebrity pieces grouped by type, each with high-street, mid-range and luxury matches.
 ${pieces.map((t) => `- [Celebrity ${t.label.toLowerCase()}](${BASE}/pieces/${t.slug}): ${t.rows.length} pieces from recent celebrity looks.`).join("\n")}
+
+## Style quiz and style types
+- [Style quiz](${BASE}/style-quiz): 7 questions, instant result, no sign-up. Maps answers to one of 8 style types.
+${STYLE_TYPES.map((t) => `- [${ARCHETYPES[t.key].name}](${BASE}/style-types/${t.slug}): ${ARCHETYPES[t.key].formula} Six key pieces with where to buy them.`).join("\n")}
+
+## Designer dupes (legal look-alikes)
+- [All dupe guides](${BASE}/dupes): what makes each original, what to look for in a look-alike, and where to find the original pre-loved. Look-alikes only, never counterfeits.
+${DUPES.map((d) => `- [${d.original} dupe](${BASE}/dupes/${d.slug}): ${d.signature[0]}.`).join("\n")}
 
 ## Events
 ${events.map((e) => `- [${e.name} ${e.year}](${BASE}/events/${e.slug}): ${e.looks.length} looks, ${e.looks.slice(0, 4).map((d) => d.celebrity).join(", ")}${e.looks.length > 4 ? " and more" : ""}.`).join("\n") || "- Updated daily."}

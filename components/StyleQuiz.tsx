@@ -68,8 +68,9 @@ export default function StyleQuiz() {
             onClick={async () => {
               const text = `My style is ${a.name}. What's yours?`;
               try {
-                if (navigator.share) { await navigator.share({ title: text, text, url: "https://runwaytwin.com/style-quiz" }); return; }
-                await navigator.clipboard.writeText(`${text} https://runwaytwin.com/style-quiz`);
+                const link = `https://runwaytwin.com/style-types/${styleTypeFor(top).slug}`;
+                if (navigator.share) { await navigator.share({ title: text, text, url: link }); return; }
+                await navigator.clipboard.writeText(`${text} ${link}`);
                 setCopied(true);
               } catch { /* share sheet closed */ }
             }}
