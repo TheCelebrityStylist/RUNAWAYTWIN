@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...drops.map((d) => ({ url: `${BASE}/looks/${d.slug}`, lastModified: d.published_at ? new Date(d.published_at) : now, changeFrequency: "weekly" as const, priority: 0.85 })),
     { url: `${BASE}/`, lastModified: d(drops[0]?.published_at), changeFrequency: "daily", priority: 1 },
     ...TOOLS.map((t) => ({ url: `${BASE}/${t.slug}`, lastModified: STATIC, changeFrequency: "monthly" as const, priority: 0.9 })),
+    { url: `${BASE}/style-quiz`, lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/style`, lastModified: d(drops[0]?.published_at), changeFrequency: "daily", priority: 0.9 },
     ...CELEBS.map((c) => ({ url: `${BASE}/style/${c.slug}`, lastModified: latestOf(c.slug) ? d(latestOf(c.slug)) : STATIC, changeFrequency: "weekly" as const, priority: 0.8 })),
     ...hubs
