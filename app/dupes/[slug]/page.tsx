@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { DUPES, getDupe } from "@/lib/dupes";
 import { STYLE_TYPES } from "@/lib/styleTypes";
 import { ARCHETYPES } from "@/lib/styleQuiz";
+import { SPARTOO_DUPE, spartooUrl } from "@/lib/spartoo";
 
 const BASE = "https://runwaytwin.com";
 const APP = "https://app.runwaytwin.com";
@@ -71,6 +72,12 @@ export default function Page({ params }: { params: { slug: string } }) {
             <span className="mt-1 block font-semibold">Find the real one pre-loved</span>
           </a>
         </div>
+        {SPARTOO_DUPE[d.slug] ? (
+          <p className="mt-3 text-sm text-neutral-700">
+            More look-alikes:{" "}
+            <a href={clk(spartooUrl(SPARTOO_DUPE[d.slug], rid), rid)} rel="nofollow sponsored" className="font-semibold underline underline-offset-2">browse at Spartoo</a>
+          </p>
+        ) : null}
         <p className="mt-2 text-xs text-neutral-500">Shop links may earn us a commission. You pay the same price.</p>
       </section>
 

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { STYLE_TYPES, getStyleType } from "@/lib/styleTypes";
 import { ARCHETYPES } from "@/lib/styleQuiz";
 import { DUPES } from "@/lib/dupes";
+import { SPARTOO_PIECE, spartooUrl } from "@/lib/spartoo";
 
 const BASE = "https://runwaytwin.com";
 const APP = "https://app.runwaytwin.com";
@@ -76,6 +77,9 @@ export default function Page({ params }: { params: { slug: string } }) {
               <div className="mt-3 flex flex-wrap gap-2">
                 <a href={clk(zalando(p.query), rid)} rel="nofollow sponsored" className="rounded-full border border-black px-3.5 py-1.5 text-xs font-semibold hover:bg-black hover:text-white">Shop new at Zalando</a>
                 <a href={clk(vestiaire(p.query), rid)} rel="nofollow sponsored" className="rounded-full border border-neutral-300 px-3.5 py-1.5 text-xs font-semibold hover:bg-neutral-50">Shop pre-loved</a>
+                {SPARTOO_PIECE[p.name] ? (
+                  <a href={clk(spartooUrl(SPARTOO_PIECE[p.name], rid), rid)} rel="nofollow sponsored" className="rounded-full border border-neutral-300 px-3.5 py-1.5 text-xs font-semibold hover:bg-neutral-50">Shop at Spartoo</a>
+                ) : null}
               </div>
             </li>
           ))}
