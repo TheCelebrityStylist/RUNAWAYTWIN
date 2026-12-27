@@ -100,6 +100,16 @@ export default function ToolLanding({ t }: { t: ToolPage }) {
           </ul>
         </section>
 
+        <section className="mb-10 rounded-3xl border border-neutral-200 bg-white p-6">
+          <h2 className="font-serif text-2xl tracking-tight md:text-3xl">Not sure what you're looking for?</h2>
+          <p className="mt-3 text-[15px] leading-7 text-neutral-700">Start with your style instead of a photo.</p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            <li><Link href="/style-quiz" className="block rounded-2xl bg-black px-4 py-3 text-sm font-semibold text-white hover:opacity-90">Take the style quiz →</Link></li>
+            <li><Link href="/style-types" className="block rounded-2xl border border-black px-4 py-3 text-sm font-semibold hover:bg-neutral-50">Browse the 8 style guides →</Link></li>
+            <li><Link href="/dupes" className="block rounded-2xl border border-black px-4 py-3 text-sm font-semibold hover:bg-neutral-50">Designer dupes →</Link></li>
+          </ul>
+        </section>
+
         <section className="mb-10">
           <h2 className="font-serif text-2xl tracking-tight md:text-3xl">Questions</h2>
           <div className="mt-5 space-y-3">

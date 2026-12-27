@@ -251,6 +251,14 @@ export default async function HomePage() {
             <li><Link href="/identify-clothing-brand-from-photo" className="underline underline-offset-4">Identify a clothing brand</Link></li>
             <li><Link href="/ai-outfit-finder" className="underline underline-offset-4">AI outfit finder</Link></li>
           </ul>
+          <div className="mt-8 rounded-3xl bg-[#F3EFE7] p-6">
+            <p className="font-semibold">No photo? Start with your style.</p>
+            <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+              <li><Link href="/style-quiz" className="inline-block rounded-full bg-black px-4 py-2 font-semibold text-white hover:opacity-90">Take the style quiz</Link></li>
+              <li><Link href="/style-types" className="inline-block rounded-full border border-black px-4 py-2 font-semibold hover:bg-white">The 8 style guides</Link></li>
+              <li><Link href="/dupes" className="inline-block rounded-full border border-black px-4 py-2 font-semibold hover:bg-white">Designer dupes</Link></li>
+            </ul>
+          </div>
         </div>
       </section>
 
