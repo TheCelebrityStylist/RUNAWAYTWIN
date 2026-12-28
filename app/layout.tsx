@@ -12,6 +12,7 @@ import AffiliateConsent, { CookieSettingsLink } from "@/components/AffiliateCons
    ========================================================================= */
 
 export const metadata: Metadata = {
+  other: { "p:domain_verify": "45fc6cfaa9cbf2b6324f805d7de03642" },
   title: {
     default: "RunwayTwin — Shop Any Celebrity Look From a Photo",
     template: "%s | RunwayTwin",
