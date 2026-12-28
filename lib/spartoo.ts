@@ -38,4 +38,15 @@ export const SPARTOO_DUPE: Record<string, string> = {
   "khaite-danielle-jeans-dupe": "jeans dames",
   "prada-re-edition-dupe": "schoudertas dames",
   "jacquemus-chiquito-dupe": "handtas dames",
+  "ugg-tasman-dupe": "ugg tasman",
+  "birkenstock-boston-dupe": "birkenstock boston",
+  "golden-goose-sneakers-dupe": "sneakers dames",
+  "chanel-slingback-dupe": "slingback dames",
+  "gucci-horsebit-loafer-dupe": "loafers dames",
+  "bottega-veneta-jodie-dupe": "handtas dames",
+  "dior-saddle-bag-dupe": "schoudertas dames",
+  "hermes-kelly-bag-dupe": "handtas dames",
 };
+
+// Dupes whose original Spartoo sells itself (checked 28 Dec 2026): the button says so.
+export const SPARTOO_SELLS_ORIGINAL = new Set(["ugg-tasman-dupe", "birkenstock-boston-dupe"]);
