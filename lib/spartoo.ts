@@ -54,7 +54,13 @@ export const SPARTOO_DUPE: Record<string, string> = {
   "birkenstock-arizona-dupe": "birkenstock arizona",
   "ugg-ultra-mini-dupe": "ugg ultra mini",
   "onitsuka-tiger-mexico-66-dupe": "onitsuka tiger mexico 66",
+  "asics-gel-1130-dupe": "asics gel-1130",
+  "timberland-6-inch-boot-dupe": "timberland 6 inch",
+  "salomon-xt-6-dupe": "salomon xt-6",
+  "nike-cortez-dupe": "nike cortez",
+  "vans-old-skool-dupe": "vans old skool",
+  "adidas-handball-spezial-dupe": "handball spezial",
 };
 
 // Dupes whose original Spartoo sells itself (checked 28 Dec 2026): the button says so.
-export const SPARTOO_SELLS_ORIGINAL = new Set(["ugg-tasman-dupe", "birkenstock-boston-dupe", "adidas-samba-dupe", "veja-v10-dupe", "new-balance-530-dupe", "new-balance-9060-dupe", "dr-martens-1460-dupe", "birkenstock-arizona-dupe", "ugg-ultra-mini-dupe", "onitsuka-tiger-mexico-66-dupe"]);
+export const SPARTOO_SELLS_ORIGINAL = new Set(["ugg-tasman-dupe", "birkenstock-boston-dupe", "adidas-samba-dupe", "veja-v10-dupe", "new-balance-530-dupe", "new-balance-9060-dupe", "dr-martens-1460-dupe", "birkenstock-arizona-dupe", "ugg-ultra-mini-dupe", "onitsuka-tiger-mexico-66-dupe", "asics-gel-1130-dupe", "timberland-6-inch-boot-dupe", "salomon-xt-6-dupe", "nike-cortez-dupe", "vans-old-skool-dupe", "adidas-handball-spezial-dupe"]);
