@@ -73,10 +73,17 @@ export default function Page({ params }: { params: { slug: string } }) {
           </a>
         </div>
         {SPARTOO_DUPE[d.slug] ? (
-          <p className="mt-3 text-sm text-neutral-700">
-            {SPARTOO_SELLS_ORIGINAL.has(d.slug) ? "Or just get the original:" : "More look-alikes:"}{" "}
-            <a href={clk(spartooUrl(SPARTOO_DUPE[d.slug], rid), rid)} rel="nofollow sponsored" className="font-semibold underline underline-offset-2">{SPARTOO_SELLS_ORIGINAL.has(d.slug) ? `${d.original} at Spartoo` : "browse at Spartoo"}</a>
-          </p>
+          SPARTOO_SELLS_ORIGINAL.has(d.slug) ? (
+            <div className="mt-4 rounded-2xl border border-black p-4">
+              <p className="text-sm text-neutral-700">The original isn&apos;t hard to get: Spartoo stocks it.</p>
+              <a href={clk(spartooUrl(SPARTOO_DUPE[d.slug], rid), rid)} rel="nofollow sponsored" className="mt-3 inline-flex rounded-full bg-black px-5 py-3 text-sm font-semibold text-white hover:opacity-90">Shop the {d.original} at Spartoo</a>
+            </div>
+          ) : (
+            <p className="mt-3 text-sm text-neutral-700">
+              More look-alikes:{" "}
+              <a href={clk(spartooUrl(SPARTOO_DUPE[d.slug], rid), rid)} rel="nofollow sponsored" className="font-semibold underline underline-offset-2">browse at Spartoo</a>
+            </p>
+          )
         ) : null}
         <p className="mt-2 text-xs text-neutral-500">Shop links may earn us a commission. You pay the same price.</p>
       </section>

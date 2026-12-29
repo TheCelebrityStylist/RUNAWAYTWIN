@@ -46,7 +46,15 @@ export const SPARTOO_DUPE: Record<string, string> = {
   "bottega-veneta-jodie-dupe": "handtas dames",
   "dior-saddle-bag-dupe": "schoudertas dames",
   "hermes-kelly-bag-dupe": "handtas dames",
+  "adidas-samba-dupe": "adidas samba",
+  "veja-v10-dupe": "veja v-10",
+  "new-balance-530-dupe": "new balance 530",
+  "new-balance-9060-dupe": "new balance 9060",
+  "dr-martens-1460-dupe": "dr martens 1460",
+  "birkenstock-arizona-dupe": "birkenstock arizona",
+  "ugg-ultra-mini-dupe": "ugg ultra mini",
+  "onitsuka-tiger-mexico-66-dupe": "onitsuka tiger mexico 66",
 };
 
 // Dupes whose original Spartoo sells itself (checked 28 Dec 2026): the button says so.
-export const SPARTOO_SELLS_ORIGINAL = new Set(["ugg-tasman-dupe", "birkenstock-boston-dupe"]);
+export const SPARTOO_SELLS_ORIGINAL = new Set(["ugg-tasman-dupe", "birkenstock-boston-dupe", "adidas-samba-dupe", "veja-v10-dupe", "new-balance-530-dupe", "new-balance-9060-dupe", "dr-martens-1460-dupe", "birkenstock-arizona-dupe", "ugg-ultra-mini-dupe", "onitsuka-tiger-mexico-66-dupe"]);
